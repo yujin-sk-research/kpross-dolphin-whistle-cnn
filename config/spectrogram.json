@@ -1,4 +1,8 @@
 {
+  "classes": {
+    "positive": {"name": "DW", "label": 1},
+    "negative": {"name": "OS", "label": 0}
+  },
   "feature": {
     "n_fft": 2048,
     "hop_length": 256,
