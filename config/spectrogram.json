@@ -1,0 +1,36 @@
+{
+  "feature": {
+    "n_fft": 2048,
+    "hop_length": 256,
+    "window": "hann",
+    "width_spectrogram": 224,
+    "stride": 32,
+    "type_scaling": "individual",
+    "reverse_y_axis": true
+  },
+  "subtraction": {
+    "n_fft": 1024,
+    "hop_length": 256,
+    "win_length": 1024,
+    "window": "hann",
+    "stft_boundary": "zeros",
+    "stft_padded": false,
+    "time_constant_s": 2,
+    "freq_mask_smooth_hz": 200,
+    "time_mask_smooth_ms": 20,
+    "minimum_gain": 0.1,
+    "prop_decrease": 0.9,
+    "chunk_size": 3000000,
+    "padding": 30000
+  },
+  "gating": {
+    "stationary": false,
+    "prop_decrease": 0.9,
+    "time_constant_s": 2,
+    "freq_mask_smooth_hz": 200,
+    "time_mask_smooth_ms": 20,
+    "chunk_size": 3000000,
+    "padding": 30000,
+    "n_fft": 1024
+  }
+}

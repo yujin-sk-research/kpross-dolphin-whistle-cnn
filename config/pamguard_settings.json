@@ -1,0 +1,123 @@
+{
+  "FFT Engine": {
+    "_class": "fftManager.FFTParameters",
+    "name": "",
+    "fftLength": 1024,
+    "fftHop": 512,
+    "channelMap": 1,
+    "dataSource": 0,
+    "dataSourceName": "Sound Acquisition, Raw input data from Sound Acquisition",
+    "windowFunction": 2,
+    "clickRemoval": true,
+    "clickThreshold": 5.0,
+    "clickPower": 6,
+    "spectrogramNoiseSettings": {
+      "_class": "spectrogramNoiseReduction.SpectrogramNoiseSettings",
+      "methodSettings": [
+        {
+          "_class": "spectrogramNoiseReduction.medianFilter.MedianFilterParams",
+          "filterLength": 61
+        },
+        {
+          "_class": "spectrogramNoiseReduction.averageSubtraction.AverageSubtractionParameters",
+          "updateConstant": 0.02
+        },
+        null,
+        {
+          "_class": "spectrogramNoiseReduction.threshold.ThresholdParams",
+          "thresholdDB": 8.0,
+          "finalOutput": 2
+        }
+      ],
+      "dataSource": "FFT (Spectrogram) Engine",
+      "channelList": 1,
+      "runMethod": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "WhistlesMoans": {
+    "_class": "whistlesAndMoans.WhistleToneParameters",
+    "connectType": 8,
+    "minFrequency": 3000.0,
+    "maxFrequency": 48000.0,
+    "minPixels": 20,
+    "minLength": 10,
+    "maxCrossLength": 5,
+    "fragmentationMethod": 3,
+    "specNoiseSettings": {
+      "_class": "spectrogramNoiseReduction.SpectrogramNoiseSettings",
+      "methodSettings": [
+        {
+          "_class": "spectrogramNoiseReduction.medianFilter.MedianFilterParams",
+          "filterLength": 61
+        },
+        {
+          "_class": "spectrogramNoiseReduction.averageSubtraction.AverageSubtractionParameters",
+          "updateConstant": 0.02
+        },
+        null,
+        {
+          "_class": "spectrogramNoiseReduction.threshold.ThresholdParams",
+          "thresholdDB": 8.0,
+          "finalOutput": 2
+        }
+      ],
+      "dataSource": "FFT (Spectrogram) Engine, FFT (Spectrogram) Engine Noise free FFT data",
+      "channelList": 1,
+      "runMethod": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "showContourOutline": false,
+    "keepShapeStubs": false,
+    "stretchContours": false,
+    "shortLength": 0,
+    "shortShowPolicy": 0,
+    "mapLineLength": 1000.0,
+    "backgroundInterval": 10.0,
+    "dataSource": "FFT (Spectrogram) Engine, FFT (Spectrogram) Engine Noise free FFT data",
+    "channelBitmap": 1,
+    "channelGroups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "groupingType": 1
+  }
+}
