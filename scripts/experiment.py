@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from torchvision import models
 from dataset_config import ARCHITECTURE_TEST, FOLD_PATH, TRAINING
 
 HERE = Path(__file__).resolve().parent
+SETTINGS = json.loads((HERE.parent / "config" / "spectrogram.json").read_text())
 CONDITIONS = ("raw", "gaussian", "subtraction", "gating")
 ARCHITECTURES = {
     "resnet18": "ResNet18",
@@ -66,7 +68,7 @@ def options(plan=PLAN, *, training=False):
 
 
 def network(model_name):
-    class_names = ["others", "target"]
+    class_names = {c["label"]: c["name"] for c in SETTINGS["classes"].values()}
     if model_name == "swin_b":
         model = models.swin_b()
     elif model_name == "swin_t":
@@ -112,12 +114,14 @@ def restore(results, row):
 
 def segments(root, dataset, row, role="val"):
     folders = root / dataset / row.condition
+    parents = pd.read_csv(root / dataset / "parents.csv")
+    labels = parents.set_index("parent_id", verify_integrity=True)["class_label"].to_dict()
     records = []
-    for label, name in enumerate(("others", "target")):
-        for path in sorted((folders / name).glob("*.jpg")):
-            parent = path.stem.split("_")[0]
-            index = int(path.stem.rsplit("_", 1)[1])
-            records.append((parent, index, label, str(path.relative_to(root))))
+    for path in sorted(folders.glob("*/*.jpg")):
+        parent = path.stem.split("_")[0]
+        index = int(path.stem.rsplit("_", 1)[1])
+        label = labels[parent]
+        records.append((parent, index, label, str(path.relative_to(root))))
     frame = pd.DataFrame(
         records, columns=["parent_id", "segment_index", "class_label", "relative_path"]
     )

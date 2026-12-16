@@ -21,8 +21,10 @@ from PIL import Image
 from scipy.signal import fftconvolve, istft, stft
 
 SETTINGS = json.loads((Path(__file__).resolve().parents[1] / "config" / "spectrogram.json").read_text())
-DW = 1
-OS = 0
+CLASSES = SETTINGS["classes"]
+CLASS_NAMES = {c["label"]: c["name"] for c in CLASSES.values()}
+DW = CLASSES["positive"]["label"]
+OS = CLASSES["negative"]["label"]
 CALIBRATION = -1
 
 
@@ -286,7 +288,7 @@ def save_intervals(output, dataset, method, handle, y, intervals):
     for interval in intervals:
         if interval.value is None or interval.end <= interval.start:
             continue
-        label = "target" if interval.value == DW else "others"
+        label = CLASS_NAMES[interval.value]
         dest = output / dataset / method / label
         parent = f"annot{interval.annotation_index:05d}"
         signal = (

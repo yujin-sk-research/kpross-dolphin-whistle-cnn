@@ -10,10 +10,25 @@ import pandas as pd
 import torch
 from torch import nn, optim
 from torch.optim import lr_scheduler
-from torchvision import datasets, transforms
+from torchvision import transforms
+from torchvision.datasets.folder import default_loader
 
 from dataset_config import TRAINING
 from experiment import DEVICE, network, options, segments
+
+
+class SegmentDataset(torch.utils.data.Dataset):
+    def __init__(self, root, frame, transform):
+        self.root = root
+        self.samples = sorted(zip(frame.class_label, frame.relative_path))
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.samples)
+
+    def __getitem__(self, index):
+        label, path = self.samples[index]
+        return self.transform(default_loader(str(self.root / path))), label
 
 
 def transforms_for(resize):
@@ -169,17 +184,7 @@ def fit(root, results, row):
     image_datasets = {}
     for role in ["train", "val"]:
         frame = segments(root, TRAINING, row, role)
-        chosen = set(frame.relative_path)
-        ds = datasets.ImageFolder(root / TRAINING / row.condition, data_transforms[role])
-        if ds.classes != ["others", "target"]:
-            raise ValueError(ds.classes)
-        ds.samples = [
-            (path, label) for path, label in ds.samples if os.path.relpath(path, root) in chosen
-        ]
-        ds.imgs = ds.samples
-        ds.targets = [label for _, label in ds.samples]
-        assert len(ds) == len(frame)
-        image_datasets[role] = ds
+        image_datasets[role] = SegmentDataset(root, frame, data_transforms[role])
     dataloaders = {
         x: torch.utils.data.DataLoader(
             image_datasets[x], batch_size=4, shuffle=True, num_workers=4, drop_last=drop_last
