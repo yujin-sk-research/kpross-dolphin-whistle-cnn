@@ -30,7 +30,7 @@ python scripts/spectrogram.py audio images
 
 ```text
 images/<dataset>/parents.csv
-images/<dataset>/{raw,gaussian,subtraction,gating}/{others,target}/annotNNNNN_III.jpg
+images/<dataset>/{raw,gaussian,subtraction,gating}/{OS,DW}/annotNNNNN_III.jpg
 RGB 224 x 1025
 others = 0 (OS, automatically assigned)
 target = 1 (DW)
