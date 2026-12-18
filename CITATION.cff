@@ -1,0 +1,14 @@
+cff-version: "1.2.0"
+message: "If you use this software, please cite the version archived on Zenodo."
+type: software
+title: "KProSS Dolphin Whistle CNN"
+authors:
+  - family-names: "Nakagawa"
+    given-names: "Yujin"
+    orcid: "https://orcid.org/0000-0002-3834-228X"
+    affiliation: "Japan Agency for Marine-Earth Science and Technology; Waseda University"
+version: "v1.0.0"
+date-released: "2026-12-18"
+doi: "10.5281/zenodo.25380052"
+repository-code: "https://github.com/yujin-sk-research/kpross-dolphin-whistle-cnn"
+license-url: "https://github.com/yujin-sk-research/kpross-dolphin-whistle-cnn/blob/main/LICENSE"
